@@ -1,0 +1,9 @@
+{
+  "title": "QA Product",
+  "price": 100,
+  "description": "Automation Product",
+  "categoryId": 1,
+  "images": [
+    "https://placeimg.com/640/480/any"
+  ]
+}

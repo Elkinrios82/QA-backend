@@ -1,0 +1,464 @@
+{
+  "info": {
+    "_postman_id": "8c29418c-2688-4464-9865-2f5c9ee66ab8",
+    "name": "PruebaAccenture",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "42362995",
+    "_collection_link": "https://go.postman.co/collection/42362995-8c29418c-2688-4464-9865-2f5c9ee66ab8?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "New Request",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "\r",
+              "    pm.response.to.have.status(200);\r",
+              "\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response is JSON\", function () {\r",
+              "\r",
+              "    pm.response.to.be.json;\r",
+              "\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Content-Type exists\", function () {\r",
+              "\r",
+              "    pm.response.to.have.header(\"Content-Type\");\r",
+              "\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Body is not empty\", function () {\r",
+              "\r",
+              "    pm.expect(pm.response.text()).not.empty;\r",
+              "\r",
+              "});\r",
+              "\r",
+              "let jsonData = pm.response.json();\r",
+              "\r",
+              "pm.test(\"First product has title\", function () {\r",
+              "\r",
+              "    pm.expect(jsonData[0].title).to.exist;\r",
+              "\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Validate JSON structure\", function () {\r",
+              "\r",
+              "    let jsonData = pm.response.json();\r",
+              "\r",
+              "    pm.expect(jsonData[0]).to.have.property(\"id\");\r",
+              "    pm.expect(jsonData[0]).to.have.property(\"title\");\r",
+              "    pm.expect(jsonData[0]).to.have.property(\"price\");\r",
+              "    pm.expect(jsonData[0]).to.have.property(\"description\");\r",
+              "\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.escuelajs.co/api/v1/products",
+          "protocol": "https",
+          "host": [
+            "api",
+            "escuelajs",
+            "co"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "products"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "https://api.escuelajs.co/api/v1/products",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 201\", function () {\r",
+              "\r",
+              "    pm.response.to.have.status(201);\r",
+              "\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response is JSON\", function () {\r",
+              "\r",
+              "    pm.response.to.be.json;\r",
+              "\r",
+              "});\r",
+              "\r",
+              "let jsonData = pm.response.json();\r",
+              "\r",
+              "pm.test(\"Product created successfully\", function () {\r",
+              "\r",
+              "    pm.expect(jsonData.title).to.eql(\"QA Product\");\r",
+              "\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Product has ID\", function () {\r",
+              "\r",
+              "    pm.expect(jsonData.id).to.exist;\r",
+              "\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Price is number\", function () {\r",
+              "\r",
+              "    pm.expect(jsonData.price).to.be.a(\"number\");\r",
+              "\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"title\": \"QA Product\",\r\n    \"price\": 100,\r\n    \"description\": \"Automation Product\",\r\n    \"categoryId\": 1,\r\n    \"images\": [\r\n        \"https://placeimg.com/640/480/any\"\r\n    ]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.escuelajs.co/api/v1/products",
+          "protocol": "https",
+          "host": [
+            "api",
+            "escuelajs",
+            "co"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "products"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST negativo",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Validate bad request\", function () {\r",
+              "\r",
+              "    pm.expect(pm.response.code).to.be.oneOf([400, 422]);\r",
+              "\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"title\": \"\",\r\n    \"price\": \"abc\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "QA Automation",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "\r",
+              "    pm.response.to.have.status(200);\r",
+              "\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response is JSON\", function () {\r",
+              "\r",
+              "    pm.response.to.be.json;\r",
+              "\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Content-Type exists\", function () {\r",
+              "\r",
+              "    pm.response.to.have.header(\"Content-Type\");\r",
+              "\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Body is not empty\", function () {\r",
+              "\r",
+              "    pm.expect(pm.response.text()).not.empty;\r",
+              "\r",
+              "});\r",
+              "\r",
+              "let jsonData = pm.response.json();\r",
+              "\r",
+              "pm.test(\"First product has title\", function () {\r",
+              "\r",
+              "    pm.expect(jsonData[0].title).to.exist;\r",
+              "\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Validate JSON structure\", function () {\r",
+              "\r",
+              "    let jsonData = pm.response.json();\r",
+              "\r",
+              "    pm.expect(jsonData[0]).to.have.property(\"id\");\r",
+              "    pm.expect(jsonData[0]).to.have.property(\"title\");\r",
+              "    pm.expect(jsonData[0]).to.have.property(\"price\");\r",
+              "    pm.expect(jsonData[0]).to.have.property(\"description\");\r",
+              "\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.escuelajs.co/api/v1/products",
+          "protocol": "https",
+          "host": [
+            "api",
+            "escuelajs",
+            "co"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "products"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "https://api.escuelajs.co/api/v1/products/1",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "\r",
+              "    pm.response.to.have.status(200);\r",
+              "\r",
+              "});\r",
+              "\r",
+              "let jsonData = pm.response.json();\r",
+              "\r",
+              "pm.test(\"Product updated\", function () {\r",
+              "\r",
+              "    pm.expect(jsonData.title).to.eql(\"Updated Product\");\r",
+              "\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Price updated\", function () {\r",
+              "\r",
+              "    pm.expect(jsonData.price).to.eql(250);\r",
+              "\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"title\": \"Updated Product\",\r\n    \"price\": 250\r\n}\r\n\r\n   ",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.escuelajs.co/api/v1/products/1",
+          "protocol": "https",
+          "host": [
+            "api",
+            "escuelajs",
+            "co"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "products",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "https://api.escuelajs.co/api/v1/products/1",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Delete successful\", function () {\r",
+              "\r",
+              "    pm.response.to.have.status(200);\r",
+              "\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "https://api.escuelajs.co/api/v1/products/1",
+          "protocol": "https",
+          "host": [
+            "api",
+            "escuelajs",
+            "co"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "products",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "https://api.escuelajs.co/api/v1/products9999999",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Validate 404\", function () {\r",
+              "\r",
+              "    pm.response.to.have.status(404);\r",
+              "\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "https://api.escuelajs.co/api/v1/products9999999",
+          "protocol": "https",
+          "host": [
+            "api",
+            "escuelajs",
+            "co"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "products9999999"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": ""
+    }
+  ]
+}
